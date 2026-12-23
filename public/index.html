@@ -5241,7 +5241,8 @@ function undoPush(){ if (!SZ) return; UNDO.push({id: SZ.id, korr: clone(KORR[SZ.
 function updUndo(){ const b = document.getElementById('ebUndo'); if (b) b.disabled = !UNDO.length || !SZ || UNDO[UNDO.length - 1].id !== SZ.id; }
 function undo(){
   const u = UNDO[UNDO.length - 1]; if (!u || !SZ || u.id !== SZ.id) return;
-  UNDO.pop(); KORR[SZ.id] = u.korr; if (!FREI) GESP = u.gesp;   // freie Ausgabe: Rückgängig betrifft nur die Szene, das Gelernte bleibt korrSpeichern(SZ.id); gespSpeichern(); neuRechnen(); if (SEL) ehBauen(); updUndo();
+  UNDO.pop(); KORR[SZ.id] = u.korr; if (!FREI) GESP = u.gesp;   // freie Ausgabe: Rückgängig betrifft nur die Szene, das Gelernte bleibt
+  korrSpeichern(SZ.id); gespSpeichern(); neuRechnen(); if (SEL) ehBauen(); updUndo();
 }
 function korrSpeichernNeu(){ korrSpeichern(SZ.id); neuRechnen(); if (SEL) ehBauen(); }
 function korrZ(Z){ undoPush(); const K = KORR[SZ.id] = KORR[SZ.id] || {}, e = K[cur] = K[cur] || {}; e._z = Z; korrSpeichernNeu(); }
