@@ -51,7 +51,7 @@ async function summeBilden(store) {
       const f = Math.min(1, MAX_GEWICHT / v[2]);          // niemand dominiert mit sehr vielen Korrekturen
       const a = L[k] || (L[k] = [0, 0, 0]);
       a[0] += v[0] * f; a[1] += v[1] * f; a[2] += v[2] * f;
-      if (k.startsWith("r|")) korrekturen += v[2];
+      if (k.startsWith("tr|board ")) korrekturen += v[2];   // nur was für das neue Gespür zählt
     }
   }
   for (const v of Object.values(L)) { v[0] = Math.round(v[0] * 100) / 100; v[1] = Math.round(v[1] * 100) / 100; v[2] = Math.round(v[2] * 100) / 100; }
